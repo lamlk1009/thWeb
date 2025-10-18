@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/docxtemplater/3.31.2/docxtemplater.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pizzip/3.1.7/pizzip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <title>Shop Thực Phẩm Sạch - Trang Chủ</title>
+    <link href="css/styles.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="brand"><a href="index.html">Shop Thực Phẩm Sạch</a></div>
+            <nav class="nav-links">
+                <a href="index.html">Trang chủ</a>
+                <a href="javascript:void(0)" onclick="showSaleProducts()">Khuyến mãi</a>
+                <a class="contact-btn" onclick="showContactModal()">Liên hệ</a>
+                <a href="javascript:void(0)" onclick="showLoginModal()">Đăng nhập</a>
+            </nav>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Tìm kiếm ở đây ..." onkeypress="if(event.key === 'Enter') searchProducts()">
+                <button onclick="searchProducts()">Tìm</button>
+            </div>
+
+
+            <button class="cart-btn" onclick="showCartModal()">🛒 Giỏ hàng (0)</button>
+        </div>
+    </header>
+    <div class="container">
+        <aside class="sidebar">
+            <h3>🎨 Danh mục thực phẩm</h3>
+            <div class="category-list">
+                <div class="category-item active" onclick="filterCategory('all')">🏠 Tất cả</div>
+                <div class="category-item" onclick="filterCategory('ca_haisan')">Cá , Hải Sản</div>
+                <div class="category-item" onclick="filterCategory('traicay')">Trái Cây</div>
+                <div class="category-item" onclick="filterCategory('thit')">Thịt</div>
+                <div class="category-item" onclick="filterCategory('rau')">Rau , Củ Quả</div>
+                <div class="category-item" onclick="filterCategory('gao')">Gạo</div>
+                <div class="category-item" onclick="filterCategory('an_lien')">Mì , Miến , Cháo , Phở</div>
+                <div class="category-item" onclick="filterCategory('trung')">Trứng</div>
+                <div class="category-item" onclick="filterCategory('gia_vi')">Gia Vị</div>
+            </div>
+            <div class="cart-info">
+                <p>Giỏ hàng hiện có</p>
+                <strong>0</strong>
+                <p>sản phẩm</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="banner">
+                <div class="banner-content">
+                    <h1>🎉 Chào mừng đến Shop Thực Phẩm Sạch!</h1>
+                    <p>Giảm giá đến 20% cho bạn nào xinh gái nhé (ai tên Trang thì miễn phí nhé)</p>
+                </div>
+            </div>
+
+            <section class="products-section">
+                <h2>⭐ Đang hot</h2>
+                <div class="products-grid">
+                    <!-- Sản phẩm sẽ được render bằng JavaScript -->
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p>© 2025 Shop Thực Phẩm Sạch - Nguồn Dinh Dưỡng An Toàn Cho Mọi Nhà</p>
+                <p>📞 Hotline: 0123456789 | 📧 thucphamsach@gmail.com</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem; color: #718096;">🚚 Giao hàng toàn quốc - ⚡ Freeship đơn từ 300k</p>
+            </footer>
+        </main>
+        
+    </div>
+    <script src="JavaScript/main.js" type="text/javascript"></script>
+</body>
+</html>

@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/docxtemplater/3.31.2/docxtemplater.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pizzip/3.1.7/pizzip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <title>Shop Đồ Chơi Của Trần Hoa  - Trang Chủ</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            min-height: 100vh;
+            color: #1a202c;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .brand:hover {
+            transform: scale(1.05) rotate(-2deg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            flex: 1;
+        }
+
+        .nav-links a {
+            color: #4a5568;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b6b, #feca57);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b6b;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 0.5rem;
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+
+        .search-bar button {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+
+        .search-bar button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .cart-btn {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #5f27cd 0%, #ee5a6f 100%);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(95, 39, 205, 0.3);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+            animation: fadeInLeft 0.6s ease;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .sidebar h3 {
+            margin-bottom: 1rem;
+            color: #2d3748;
+            font-size: 1.2rem;
+        }
+
+        .category-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .category-item {
+            padding: 0.75rem 1rem;
+            background: #f7fafc;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: #4a5568;
+        }
+
+        .category-item:hover, .category-item.active {
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .cart-modal.show {
+            opacity: 1;
+        }
+
+        .cart-modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .cart-modal.show .cart-modal-content {
+            transform: scale(1);
+        }
+
+        .cart-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .cart-modal-header h2 {
+            margin: 0;
+            color: #2d3748;
+        }
+
+        .close-modal {
+            background: #fee;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #e53e3e;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: #e53e3e;
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin-bottom: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .cart-item:hover {
+            background: #f1f5f9;
+            transform: translateX(5px);
+        }
+
+        .cart-item-icon {
+            font-size: 2.5rem;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+            border-radius: 12px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h4 {
+            margin: 0 0 0.25rem 0;
+            color: #2d3748;
+            font-size: 1rem;
+        }
+
+        .cart-item-price {
+            color: #718096;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            padding: 0.25rem;
+            border-radius: 8px;
+        }
+
+        .cart-item-controls button {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .cart-item-controls button:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-item-controls span {
+            min-width: 30px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .cart-item-total {
+            font-weight: 700;
+            color: #e53e3e;
+            min-width: 100px;
+            text-align: right;
+        }
+
+        .remove-item {
+            background: #fee;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .remove-item:hover {
+            background: #e53e3e;
+            transform: scale(1.1);
+        }
+
+        .cart-modal-footer {
+            padding: 1.5rem;
+            border-top: 2px solid #f1f5f9;
+            background: #f8fafc;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .cart-total strong {
+            color: #e53e3e;
+            font-size: 1.5rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 2000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            border-left: 4px solid #ff6b6b;
+            max-width: 350px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left-color: #10b981;
+        }
+
+        .cart-info {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .cart-info strong {
+            font-size: 1.5rem;
+            color: #d63031;
+        }
+
+        /* Main Content */
+        .main-content {
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Banner */
+        .banner {
+            background: linear-gradient(135deg, #a29bfe 0%, #fd79a8 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::before {
+            content: '🎈🎨🧸🎪🎡';
+            position: absolute;
+            font-size: 3rem;
+            top: -20px;
+            left: -50px;
+            opacity: 0.2;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .banner h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .banner p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* Products Grid */
+        .products-section h2 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(254, 202, 87, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(255, 107, 107, 0.3);
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+/*        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }*/
+        
+        .product-image {
+            width: 260px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+
+        .product-card:hover .product-image {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #e53e3e;
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 0.85rem;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .add-to-cart::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .add-to-cart:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            margin-top: 3rem;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-bar {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+
+            .banner h1 {
+                font-size: 1.8rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+        
+        /* Modal Đăng nhập */
+.login-modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+    z-index: 1500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.login-modal.show {
+    opacity: 1;
+}
+
+.login-modal-content {
+    background: white;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    padding: 2rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.login-modal.show .login-modal-content {
+    transform: scale(1);
+}
+
+.login-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.login-modal-header h2 {
+    margin: 0;
+    color: #2d3748;
+}
+
+.close-login {
+    background: #fee;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #e53e3e;
+    transition: all 0.3s ease;
+}
+.close-login:hover {
+    background: #e53e3e;
+    color: white;
+    transform: rotate(90deg);
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.login-form label {
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.login-form input {
+    padding: 0.75rem 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.login-form input:focus {
+    border-color: #ff6b6b;
+    outline: none;
+}
+
+.login-btn {
+    padding: 0.75rem;
+    background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+    color: white;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+}
+
+/*liên hệ*/
+
+.contact-modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 9999;
+}
+.contact-modal.show {
+    opacity: 1;
+    pointer-events: all;
+}
+.contact-modal-content {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 15px;
+    width: 350px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    text-align: center;
+    animation: zoomIn 0.3s ease;
+}
+.contact-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    transition: background 0.3s, transform 0.2s;
+    cursor: pointer;
+}
+.contact-item img {
+    width: 30px;
+    height: 30px;
+}
+.contact-item:hover {
+    background: linear-gradient(135deg, #74b9ff, #a29bfe);
+    color: white;
+    transform: scale(1.05);
+}
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+
+/*Thanh toán*/
+.confirm-modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 10000;
+}
+.confirm-modal.show {
+    opacity: 1;
+    pointer-events: all;
+}
+.confirm-modal-content {
+    background: #fff;
+    padding: 25px 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.confirm-buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+.confirm-buttons button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+}
+#yesExport { background: linear-gradient(135deg, #00b894, #55efc4); }
+#noExport { background: linear-gradient(135deg, #d63031, #ff7675); }
+.confirm-buttons button:hover {
+    transform: scale(1.05);
+}
+
+        
+/*        .cart-item-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}*/
+    </style>
+</head>
+<body>
+    <script>
+    const products = [
+        { id: 1, name: 'Cá diêu hồng', price: 39900, category: 'ca_haisan', hinh_anh: "hinh_anh/cadieuhong.png" },
+        { id: 2, name: 'Bắp bò', price: 69000, category: 'thit', hinh_anh: "hinh_anh/bapbo.png" },
+        { id: 3, name: 'Cải thìa', price: 5000, category: 'rau', hinh_anh: "hinh_anh/caithia.png" },
+        { id: 4, name: 'Bưởi', price: 30000, category: 'traicay', hinh_anh: "hinh_anh/buoi.png" },
+        { id: 5, name: 'Cháo SG Food', price: 18000, category: 'an_lien', hinh_anh: "hinh_anh/chao.png" },
+        { id: 6, name: 'Dưa hấu', price: 25000, category: 'traicay', hinh_anh: "hinh_anh/dua_hau.png" },
+        { id: 7, name: 'Gạo nếp nương', price: 220000, category: 'gao', hinh_anh: "hinh_anh/gao_nepnuong.png" },
+        { id: 8, name: 'Gạo ST25', price: 250000, category: 'gao', hinh_anh: "hinh_anh/gao_st25.png" },
+        { id: 9, name: 'Trứng cút', price: 30000, category: 'trung', hinh_anh: "hinh_anh/trungcut.png" },
+        { id: 10, name: 'Lựu', price: 20000, category: 'traicay', hinh_anh: "hinh_anh/luu.png" },
+        { id: 11, name: 'Mì omachi', price: 10000, category: 'mi', hinh_anh: "hinh_anh/mi.png" },
+        { id: 12, name: 'Phở bò', price: 15000, category: 'an_lien', hinh_anh: "hinh_anh/pho_bo.png" },
+        { id: 13, name: 'Hạt nêm Knor', price: 70000, category: 'gia_vi', hinh_anh: "hinh_anh/hatnem.png" },
+        { id: 14, name: 'Trứng gà', price: 30000, category: 'trung', hinh_anh: "hinh_anh/trung.png" },
+        { id: 15, name: 'Cá basa cắt khúc', price: 45000, category: 'ca_haisan', hinh_anh: "hinh_anh/ca_basa.png" }
+    ];
+
+    let cart = [];
+    let currentCategory = 'all';
+
+    function formatPrice(price) {
+        return price.toLocaleString('vi-VN') + ' VNĐ';
+    }
+
+    function renderProducts() {
+        const productsGrid = document.querySelector('.products-grid');
+        const filteredProducts = currentCategory === 'all'
+            ? products
+            : products.filter(p => p.category === currentCategory);
+
+        productsGrid.innerHTML = filteredProducts.map(product => `
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="${product.hinh_anh}" alt="${product.name}"
+                        style="width:260px; height:150px; object-fit:cover; border-radius:10px;">
+                </div>
+                <h3 class="product-name">${product.name}</h3>
+                <div class="product-price">${formatPrice(product.price)}</div>
+                <button class="add-to-cart" onclick="addToCart(${product.id})">Thêm vào giỏ</button>
+            </div>
+        `).join('');
+    }
+
+    function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        const existingItem = cart.find(item => item.id === productId);
+
+        if (existingItem) {
+            existingItem.quantity++;
+        } else {
+            cart.push({ ...product, quantity: 1 });
+        }
+
+        updateCart();
+        showNotification(`Đã thêm ${product.name} vào giỏ hàng! 🎉`);
+    }
+
+    function removeFromCart(productId) {
+        cart = cart.filter(item => item.id !== productId);
+        updateCart();
+        refreshCartModal(); // 🟢 cập nhật lại modal ngay sau khi xóa
+    }
+
+    function updateQuantity(productId, change) {
+        const item = cart.find(p => p.id === productId);
+        if (!item) return;
+
+        item.quantity += change;
+        if (item.quantity <= 0) {
+            cart = cart.filter(p => p.id !== productId);
+        }
+
+        updateCart();
+        refreshCartModal(); // 🟢 cập nhật lại modal sau khi thay đổi số lượng
+    }
+
+    function updateCart() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+        document.querySelector('.cart-info').innerHTML = `
+            <p>Giỏ hàng hiện có</p>
+            <strong>${totalItems}</strong>
+            <p>sản phẩm</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Tổng: <strong style="color: #d63031;">${formatPrice(totalPrice)}</strong></p>
+            ${totalItems > 0 ? '<button onclick="showCartModal()" style="margin-top: 1rem; padding: 0.5rem 1rem; background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">Xem chi tiết</button>' : ''}
+        `;
+        
+        const cartButton = document.querySelector('.cart-btn');
+        if (cartButton) {
+            cartButton.textContent = `🛒 Giỏ hàng (${totalItems})`;
+        }
+    }
+
+    // 🆕 Hàm làm mới lại modal giỏ hàng
+    function refreshCartModal() {
+        const modal = document.querySelector('.cart-modal');
+        if (modal) {
+            modal.remove();
+            showCartModal();
+        }
+    }
+
+    function filterCategory(category) {
+        currentCategory = category;
+
+        document.querySelectorAll('.category-item').forEach(item => {
+            item.classList.remove('active');
+        });
+        event.target.classList.add('active');
+
+        renderProducts();
+    }
+
+    function showCartModal() {
+        if (cart.length === 0) return;
+
+        const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+        const modal = document.createElement('div');
+        modal.className = 'cart-modal';
+        modal.innerHTML = `
+            <div class="cart-modal-content">
+                <div class="cart-modal-header">
+                    <h2>🛒 Giỏ hàng của bạn</h2>
+                    <button onclick="closeCartModal()" class="close-modal">✕</button>
+                </div>
+                <div class="cart-items">
+                    ${cart.map(item => `
+                        <div class="cart-item">
+                            <div class="cart-item-icon">
+                                <img src="${item.hinh_anh}" alt="${item.name}" class="cart-item-image" 
+                                    style="width:60px; height:60px; border-radius:12px; object-fit:cover;">
+                            </div>
+                            <div class="cart-item-info">
+                                <h4>${item.name}</h4>
+                                <p class="cart-item-price">${formatPrice(item.price)}</p>
+                            </div>
+                            <div class="cart-item-controls">
+                                <button onclick="updateQuantity(${item.id}, -1)">−</button>
+                                <span>${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)">+</button>
+                            </div>
+                            <div class="cart-item-total">${formatPrice(item.price * item.quantity)}</div>
+                            <button onclick="removeFromCart(${item.id})" class="remove-item">🗑️</button>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="cart-modal-footer">
+                    <div class="cart-total">
+                        <span>Tổng cộng:</span>
+                        <strong>${formatPrice(totalPrice)}</strong>
+                    </div>
+                    <button class="checkout-btn" onclick="checkout()">Thanh toán</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        setTimeout(() => modal.classList.add('show'), 10);
+    }
+
+    function closeCartModal() {
+        const modal = document.querySelector('.cart-modal');
+        if (modal) {
+            modal.classList.remove('show');
+            setTimeout(() => modal.remove(), 300);
+        }
+    }
+
+    function checkout() {
+        if (cart.length === 0) return;
+
+    // 🟡 Hiển thị hộp xác nhận
+    const modal = document.createElement('div');
+    modal.className = 'confirm-modal';
+    modal.innerHTML = `
+        <div class="confirm-modal-content">
+            <h2>🧾 Bạn có muốn xuất hóa đơn không?</h2>
+            <div class="confirm-buttons">
+                <button id="yesExport">Có</button>
+                <button id="noExport">Không</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+    setTimeout(() => modal.classList.add('show'), 10);
+
+    // 🟢 Nếu chọn "Có"
+    document.getElementById('yesExport').onclick = () => {
+        modal.remove();
+        exportInvoiceToWord(); // ✅ Gọi hàm xuất file Word
+        showNotification('Đang xuất hóa đơn...', 'info');
+        showNotification('Cảm ơn bạn đã mua hàng! 🎉');
+        cart = [];
+        updateCart();
+        closeCartModal();
+    };
+
+    // 🔴 Nếu chọn "Không"
+    document.getElementById('noExport').onclick = () => {
+        modal.remove();
+        showNotification('Cảm ơn bạn đã mua hàng! 🎉');
+        cart = [];
+        updateCart();
+        closeCartModal();
+    };
+    }
+
+    function showNotification(message, type = 'info') {
+        const notification = document.createElement('div');
+        notification.className = `notification ${type}`;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+        setTimeout(() => notification.classList.add('show'), 10);
+        setTimeout(() => {
+            notification.classList.remove('show');
+            setTimeout(() => notification.remove(), 300);
+        }, 3000);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderProducts();
+        updateCart();
+    });
+    
+    // 🆕 Modal Đăng nhập
+function showLoginModal() {
+    // Nếu modal đã có thì không tạo lại
+    if (document.querySelector('.login-modal')) return;
+
+    const modal = document.createElement('div');
+    modal.className = 'login-modal';
+    modal.innerHTML = `
+        <div class="login-modal-content">
+            <div class="login-modal-header">
+                <h2>🔐 Đăng nhập tài khoản</h2>
+                <button class="close-login" onclick="closeLoginModal()">✕</button>
+            </div>
+            <div class="login-form">
+                <label for="username">Tên đăng nhập</label>
+                <input id="username" type="text" placeholder="Nhập tên đăng nhập" required>
+
+                <label for="password">Mật khẩu</label>
+                <input id="password" type="password" placeholder="Nhập mật khẩu" required>
+
+                <button class="login-btn" onclick="handleLogin()">Đăng nhập</button>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+    setTimeout(() => modal.classList.add('show'), 10);
+}
+
+function closeLoginModal() {
+    const modal = document.querySelector('.login-modal');
+    if (modal) {
+        modal.classList.remove('show');
+        setTimeout(() => modal.remove(), 300);
+    }
+}
+
+function handleLogin() {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    if (!username || !password) {
+        showNotification('Vui lòng nhập đầy đủ thông tin!', 'error');
+        return;
+    }
+
+    // ✅ Kiểm tra giả lập
+    if (username === 'admin' && password === '123') {
+        showNotification(`Xin chào ${username}! 🎉`, 'success');
+        closeLoginModal();
+    } else {
+        showNotification('Sai tên đăng nhập hoặc mật khẩu!', 'error');
+    }
+}
+
+// 🆕 Hiển thị modal Liên hệ
+function showContactModal() {
+    const modal = document.createElement('div');
+    modal.className = 'contact-modal';
+    modal.innerHTML = `
+        <div class="contact-modal-content">
+            <div class="contact-modal-header">
+                <h2>📞 Liên hệ với tôi</h2>
+                <button onclick="closeContactModal()" class="close-modal">✕</button>
+            </div>
+            <div class="contact-info">
+                <div class="contact-item" onclick="window.open('https://zalo.me/0367919353', '_blank')">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="Zalo">
+                    <span>Zalo: 0367919353</span>
+                </div>
+                <div class="contact-item" onclick="window.open('https://mail.google.com/mail/?view=cm&fs=1&to=lklam.109@gmail.com', '_blank')">
+                    <img src="https://www.gstatic.com/images/branding/product/1x/gmail_48dp.png" alt="Gmail">
+                    <span>Email: lklam.109@gmail.com</span>
+                </div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+    setTimeout(() => modal.classList.add('show'), 10);
+}
+
+function closeContactModal() {
+    const modal = document.querySelector('.contact-modal');
+    if (modal) {
+        modal.classList.remove('show');
+        setTimeout(() => modal.remove(), 300);
+    }
+}
+
+function exportInvoiceToWord() {
+    // Lấy ngày giờ hiện tại
+    const today = new Date();
+    const formattedDate = today.toLocaleString('vi-VN');
+
+    // Nội dung hóa đơn
+    let content = `
+        HÓA ĐƠN MUA HÀNG\n
+        Ngày xuất: ${formattedDate}\n
+        ----------------------------------------\n
+        Danh sách sản phẩm:\n
+    `;
+
+    cart.forEach((item, index) => {
+        content += `${index + 1}. ${item.name}\n`;
+        content += `   Số lượng: ${item.quantity}\n`;
+        content += `   Giá: ${formatPrice(item.price)}\n`;
+        content += `   Thành tiền: ${formatPrice(item.price * item.quantity)}\n\n`;
+    });
+
+    const total = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+    content += `----------------------------------------\nTổng cộng: ${formatPrice(total)}\n\n`;
+    content += `Cảm ơn quý khách đã mua hàng tại cửa hàng của chúng tôi!`;
+
+    // 📝 Tạo file Word bằng Blob
+    const blob = new Blob([content], { type: "application/msword;charset=utf-8" });
+    saveAs(blob, `HoaDon_${today.getFullYear()}${today.getMonth()+1}${today.getDate()}.doc`);
+}
+
+</script>
+
+    <header class="header">
+        <div class="nav-container">
+            <div class="brand"><a href="index.html">Shop Thực Phẩm Sạch</a></div>
+            <nav class="nav-links">
+                <a href="index.html">Trang chủ</a>
+                <a href="#">Khuyến mãi</a>
+                <a class="contact-btn" onclick="showContactModal()">Liên hệ</a>
+                <a href="javascript:void(0)" onclick="showLoginModal()">Đăng nhập</a>
+            </nav>
+            <div class="search-bar">
+                <input type="text" placeholder="Tìm kiếm ở đây ...">
+                <button>Tìm</button>
+            </div>
+            <button class="cart-btn" onclick="showCartModal()">🛒 Giỏ hàng (0)</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h3>🎨 Danh mục thực phẩm</h3>
+            <div class="category-list">
+                <div class="category-item active" onclick="filterCategory('all')">🏠 Tất cả</div>
+                <div class="category-item" onclick="filterCategory('ca_haisan')">Cá , Hải Sản</div>
+                <div class="category-item" onclick="filterCategory('traicay')">Trái Cây</div>
+                <div class="category-item" onclick="filterCategory('thit')">Thịt</div>
+                <div class="category-item" onclick="filterCategory('rau')">Rau , Củ Quả</div>
+                <div class="category-item" onclick="filterCategory('gao')">Gạo</div>
+                <div class="category-item" onclick="filterCategory('an_lien')">Mì , Miến , Cháo , Phở</div>
+                <div class="category-item" onclick="filterCategory('trung')">Trứng</div>
+                <div class="category-item" onclick="filterCategory('gia_vi')">Gia Vị</div>
+            </div>
+            <div class="cart-info">
+                <p>Giỏ hàng hiện có</p>
+                <strong>0</strong>
+                <p>sản phẩm</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="banner">
+                <div class="banner-content">
+                    <h1>🎉 Chào mừng đến Shop Thực Phẩm Sạch!</h1>
+                    <p>Giảm giá đến 20% cho bạn nào xinh gái nhé (ai tên Trang thì miễn phí nhé)</p>
+                </div>
+            </div>
+
+            <section class="products-section">
+                <h2>⭐ Đang hot</h2>
+                <div class="products-grid">
+                    <!-- Sản phẩm sẽ được render bằng JavaScript -->
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p>© 2025 Shop Thực Phẩm Sạch - Nguồn Dinh Dưỡng An Toàn Cho Mọi Nhà</p>
+                <p>📞 Hotline: 0123456789 | 📧 thucphamsach@gmail.com</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem; color: #718096;">🚚 Giao hàng toàn quốc - ⚡ Freeship đơn từ 300k</p>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
